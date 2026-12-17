@@ -1,7 +1,7 @@
 {
   "name": "@adogecheems/dsh-image-annotate",
-  "version": "1.0.1",
-  "description": "Mark up draft images in the DeepSeek Harness composer with a pen, arrow, rectangle, or ellipse (pinch zoom included), then apply the annotated copy to the draft.",
+  "version": "1.0.2",
+  "description": "Annotate draft images in the DeepSeek Harness composer with a pen, arrow, rectangle, or ellipse, with pinch zoom; apply the annotated copy to the draft.",
   "license": "MIT",
   "author": "adogecheems",
   "homepage": "https://github.com/adogecheems/dsh-image-annotate#readme",
@@ -34,11 +34,10 @@
     "cordis.patch.yml",
     "locale/*.json",
     "README.md",
-    "README.en.md",
     "CHANGELOG.md",
     "LICENSE",
     "icon.svg",
-    "docs"
+    "docs/preview.svg"
   ],
   "engines": {
     "dsh": ">=0.2.2-rc.5 <0.3.0"
