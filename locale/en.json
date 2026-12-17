@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Image annotation",
+    "description": "Open a draft image's preview and mark it up with a pen, arrow, rectangle, or ellipse before sending. Apply replaces the draft with the annotated PNG, so the agent receives the marked-up copy. The original file and the rest of the draft stay unchanged."
+  }
+}

@@ -1,0 +1,4 @@
+# Insert this bundle's one plugin row after the shipped layers.
+- insert:
+    - id: image-annotate
+      name: '@adogecheems/dsh-image-annotate'

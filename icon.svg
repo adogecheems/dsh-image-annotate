@@ -1,0 +1,10 @@
+<svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect x="5.5" y="8" width="25" height="20" rx="4" fill="url(#image-annotate-card)"/>
+  <ellipse cx="18" cy="18" rx="9.4" ry="6.6" transform="rotate(-9 18 18)" stroke="#FFFFFF" stroke-width="2.6"/>
+  <defs>
+    <linearGradient id="image-annotate-card" x1="7" y1="9" x2="29" y2="27" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FF9E5E"/>
+      <stop offset="1" stop-color="#E5484D"/>
+    </linearGradient>
+  </defs>
+</svg>
