@@ -1,6 +1,6 @@
 {
   "name": "@adogecheems/dsh-image-annotate",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Annotate draft images in the DeepSeek Harness composer with a pen, arrow, rectangle, or ellipse, with pinch zoom; apply the annotated copy to the draft.",
   "license": "MIT",
   "author": "adogecheems",

@@ -15,7 +15,7 @@ dsh plugin --profile web add github:adogecheems/dsh-image-annotate
 固定版本：
 
 ```sh
-dsh plugin --profile web add github:adogecheems/dsh-image-annotate#v1.0.2
+dsh plugin --profile web add github:adogecheems/dsh-image-annotate#v1.0.3
 ```
 
 本地目录或 `npm pack` 出来的包也能装。dsh.so 审核通过后，插件页的「发现」里也能搜到。
@@ -50,12 +50,6 @@ dsh plugin --profile web remove @adogecheems/dsh-image-annotate
 插件依赖当前 Web 客户端的草稿缩略图 DOM 和会话附件接口，这些不是公开 API。DSH 升级如果改了它们，标注入口会失效，图片退回普通预览，不会破坏草稿。遇到问题请带上 DSH 版本和浏览器控制台报错提 issue。
 
 预览打开时不能新增图片；没有旋转、裁剪、文字工具。
-
-## 开发
-
-`client.js` 是全部逻辑，`index.js` 是 Host 占位，`cordis.patch.yml` 插入 `image-annotate` 行。改完执行 `node --check client.js` 检查语法，本地调试直接 `dsh plugin --profile web add /path/to/dsh-image-annotate`，刷新页面生效。
-
-发版：改 `package.json` 版本和 `CHANGELOG.md`，打 tag、建 Release，再到 <https://www.dsh.so/zh/submit/> 提交仓库。
 
 ## License
 
