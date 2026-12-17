@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "Image annotation",
-    "description": "Open a draft image's preview and mark it up with a pen, arrow, rectangle, or ellipse before sending. Apply replaces the draft with the annotated PNG, so the agent receives the marked-up copy. The original file and the rest of the draft stay unchanged."
+    "description": "Click an uploaded image's thumbnail in the composer to open the annotation preview: pen, arrow, rectangle, or ellipse, with pinch zoom. Apply replaces the draft with the annotated copy; the original file and the rest of the draft stay unchanged. Close, press Esc, or click outside the image to discard the marks."
   }
 }

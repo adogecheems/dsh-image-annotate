@@ -1,95 +1,224 @@
-# Image annotation for DeepSeek Harness
+# 图片标注 · Image annotation
 
-![Annotated image preview with pen marks and toolbar](docs/preview.svg)
+**在 DeepSeek Harness 的输入框里直接圈画截图：上传图片 → 点缩略图 → 画重点 → 应用。智能体收到的就是你标注后的图。**
 
-A DSH Web client plugin that turns the draft-image preview in the composer into a markup surface. Click an attached image thumbnail, draw on it with a pen, arrow, rectangle, or ellipse, and apply the annotated copy back to the draft so the agent receives exactly what you marked.
+中文 | [English](README.en.md)
 
-## Features
+![图片标注界面示意：截图上的红色圈画与底部标注工具栏](docs/preview.svg)
 
-- **Native entry point** — clicking a draft thumbnail opens the annotation preview in place of the shipped lightbox, with the same geometry, mask, close button, and toolbar surfaces as DSH.
-- **Four tools** — pen, arrow, rectangle, ellipse; eight colors; three stroke widths.
-- **Per-image history** — undo, redo, and clear stay on the toolbar; with several drafts, the thumbnail row switches between images.
-- **Zoom and pan** — two-finger pinch (up to 8×) and two-finger drag; desktop mouse-wheel zoom and middle-button drag; starts fitted to the window.
-- **Apply** — replaces the draft with an annotated PNG (WebP, then JPEG fallback) named `<name>-annotated.<ext>`, downscaled to the composer's attachment limits. Close, Escape, or a tap outside the image discards the marks.
-- **Bilingual UI** — 中文 / English from the DSH locale.
+像 Codex 的图片标注一样在图上圈重点，只不过入口就在 DSH 的图片预览里，界面、配色与操作都沿用 DSH 原生风格。
 
-## Install
+## 目录
 
-Requires the DSH Web GUI. Tested on **0.2.2-rc.5**; the package declares `engines.dsh` `>=0.2.2-rc.5 <0.3.0`. Plain ESM, no build step, no install scripts.
+- [为什么用它](#为什么用它)
+- [三步上手](#三步上手)
+- [功能一览](#功能一览)
+- [操作速查](#操作速查)
+- [安装](#安装)
+- [常见问题](#常见问题)
+- [已知限制](#已知限制)
+- [数据与隐私](#数据与隐私)
+- [开发与贡献](#开发与贡献)
+- [更新日志](#更新日志)
+- [许可证](#许可证)
 
-### Plugin market
+## 为什么用它
 
-Open **Plugins → Discover**, search for **Image annotation** (or **图片标注**), and install the listed version.
+在 DSH 里让智能体"看重点"，最快的方式就是在图上圈出来。这个插件把草稿图片的预览变成标注台：
 
-### From GitHub
+- **入口就在图片预览**：上传图片后点击输入框里的缩略图，直接进入标注，而不是只能看一眼的灯箱。
+- **和 DSH 长得一样**：全屏遮罩、圆角图片、关闭按钮、工具栏和明暗主题色都使用 DSH 的设计令牌，没有额外的"插件感"。
+- **工具够用、不挡路**：画笔、箭头、矩形、椭圆；8 种颜色、3 档粗细；撤销、重做、清除始终在工具栏上，按钮位置固定，不会因为操作而跳动。
+- **放大看清细节**：双指捏合或滚轮缩放（最高 8×），双指拖动或中键拖动平移；松手后画布按缩放倍率重新采样，放大也清晰。
+- **多图也顺手**：草稿里有多张图片时，用缩略图栏切换；每张图独立记录撤销历史；应用后图片顺序保持不变。
+- **只替换标注过的图**：点「应用」后，做过标注的图片以 `-annotated` 副本替换回草稿；原图、未标注的图片和草稿里的其他文件保持不动。
+- **中英文界面**：跟随 DSH 的语言设置（中文 / English）。
+
+## 三步上手
+
+![三步流程：上传图片并点击缩略图 → 在预览里标注 → 应用后发送](docs/workflow.svg)
+
+1. **上传图片**：把图片拖进输入框，或点输入框的添加图片按钮。图片会出现在输入框的草稿缩略图里。
+2. **点缩略图标注**：点击草稿里的图片缩略图，图片在预览界面打开，工具栏出现在底部。选工具、颜色和粗细，直接在图上拖动即可；多张图用缩略图栏切换。
+3. **应用并发送**：点工具栏右侧的 **应用**（或 **Apply**）。草稿里的原图会被替换为 `原文件名-annotated.png`，之后正常发送消息即可。
+
+> 想放弃标注？点右上角 **关闭**、按 **Esc**，或点图片外的空白处。标注不会生效，草稿保持原样，也不会弹确认框。
+
+## 功能一览
+
+| 能力 | 说明 |
+|---|---|
+| 标注工具 | 画笔、箭头、矩形、椭圆 |
+| 颜色与粗细 | 8 种颜色（红、橙、黄、绿、蓝、紫、白、黑），细 / 中 / 粗 3 档 |
+| 撤销 / 重做 / 清除 | 始终显示在工具栏；按图片独立记录，清除后仍可重做 |
+| 缩放与平移 | 双指捏合 1×–8×、双指拖动平移；桌面端滚轮缩放、中键拖动平移 |
+| 多图草稿 | 缩略图栏切换图片，每张图独立标注与历史；应用后图片相对顺序不变 |
+| 关闭方式 | 右上角关闭按钮、Esc、点图片外空白；不弹确认框 |
+| 输出 | `<名字>-annotated.png`（超出附件限制时回退 WebP → JPEG，并自动缩小；长边最大 4096 px） |
+| 界面语言 | 中文 / English，跟随 DSH 语言 |
+| 键盘 | 对话框可用 Tab / Enter / Esc 操作；绘制使用指针 |
+
+## 操作速查
+
+| 操作 | 鼠标 / 键盘 | 触屏 |
+|---|---|---|
+| 画一笔 / 画形状 | 按住左键拖动 | 单指拖动 |
+| 缩放 | 滚轮（以指针为中心） | 双指捏合 |
+| 平移 | 按住中键拖动 | 双指拖动 |
+| 完成并替换草稿 | 点「应用」 | 点「应用」 |
+| 取消标注 | 关闭按钮 / Esc / 点图片外空白 | 关闭按钮 / 点图片外空白 |
+
+小提示：
+
+- 在图片外的空白处单指 / 单键点击会关闭预览；双指缩放时两根手指都落在预览区域内即可，不需要都压在图片上。
+- 放大后画笔粗细会随图片一起放大（笔迹按图片像素存储）；想画细线可以先选「细」。
+- 缩放和位置在关闭预览或切换图片后复位，不会写进图片。
+
+## 安装
+
+### 环境要求
+
+- DSH **Web GUI**（`dsh web` 或桌面端的 Web 界面）。
+- DSH 版本：`>=0.2.2-rc.5 <0.3.0`（在 `0.2.2-rc.5` 上测试）。
+- 纯 ESM，无构建步骤、无安装脚本、无第三方运行时依赖。
+
+### 方式一：插件市场（推荐）
+
+打开 **插件 → 发现（Discover）**，搜索 **图片标注** 或 **Image annotation**，点安装即可。
+
+> 插件已提交到 [dsh.so 插件市场](https://www.dsh.so/zh/submit/)，正在等待审核与安装验证；如果暂时搜不到，请先用下面的 GitHub 方式安装。
+
+### 方式二：从 GitHub 安装
 
 ```sh
 dsh plugin --profile web add github:adogecheems/dsh-image-annotate
 ```
 
-Pinned to a release:
+固定到某个版本（推荐，可复现）：
 
 ```sh
-dsh plugin --profile web add github:adogecheems/dsh-image-annotate#v1.0.0
+dsh plugin --profile web add github:adogecheems/dsh-image-annotate#v1.0.1
 ```
 
-The same Git spec also works from the Plugins page and through `plugin_manager` (`install_bundle`).
+也可以把同一个 Git 地址粘贴到 **插件** 页面，或通过 `plugin_manager` 的 `install_bundle` 安装。仓库地址：[github.com/adogecheems/dsh-image-annotate](https://github.com/adogecheems/dsh-image-annotate)。
 
-### From a local checkout
+### 方式三：本地目录或压缩包
 
 ```sh
+# 本地目录
 dsh plugin --profile web add /path/to/dsh-image-annotate
+
+# 或者先打包再安装
+npm pack
+dsh plugin --profile web add ./adogecheems-dsh-image-annotate-1.0.1.tgz
 ```
 
-After install, the `image-annotate` row is enabled automatically. No configuration is required.
+### 启用、更新与卸载
 
-## Usage
+- 安装后 `image-annotate` 行会自动启用，不需要任何配置。
+- 更新：
 
-1. Attach an image to the composer. It appears as a thumbnail in the composer.
-2. Click the thumbnail. The image opens in the preview surface with a toolbar.
-3. Pick a pen, arrow, rectangle, or ellipse, choose a color and stroke width, then drag on the image. Undo, redo, and clear act on the current image; with several drafts, the thumbnail row switches between them.
-4. Zoom when marking dense screenshots: pinch with two fingers to zoom, drag with two fingers to pan. On desktop, the mouse wheel zooms around the pointer and dragging with the middle button pans. A tap outside the image closes the preview.
-5. Click **Apply** to write the marked-up image back to the draft. **Close** or Escape closes the preview without applying the marks.
+```sh
+dsh plugin --profile web add github:adogecheems/dsh-image-annotate#v1.0.1
+```
 
-## Behavior and limits
+- 卸载：
 
-- Markup is browser-local: nothing is uploaded except the annotated image that replaces the draft, and it counts against the session's normal attachment limits.
-- The original file is untouched; the annotated copy is a new attachment with `-annotated` in its filename.
-- Annotating an animated GIF flattens it to one frame.
-- Only draft images of the current session can be annotated. Images already sent in the conversation keep the ordinary preview.
-- Clicking a thumbnail whose upload failed keeps its retry behaviour instead of opening the preview.
-- Annotation is pointer-only; the dialog itself is keyboard-operable (Tab, Enter, Escape).
-- Requires the Web GUI's composer attachment preview; on pages where the draft-attachment registry is unavailable the plugin stays idle.
-- The preview reads the composer's draft-thumbnail markup and the Conversation client's draft-attachment registry. Both are internal Web-client surfaces rather than a public plugin API, so a future DSH change can disable annotation; in that case the shipped image preview simply opens as before.
-- With several drafts, image order is preserved when applying. If images are mixed with generic file attachments, the replaced image is appended after the file attachments.
-- The preview starts fitted to the window; zoom and pan are limited to the preview area and reset when the preview closes.
+```sh
+dsh plugin --profile web remove @adogecheems/dsh-image-annotate
+```
 
-## How it works
+也可以在 **插件** 页面关闭或移除「图片标注」。
 
-- `index.js` is a no-op Host row; the bundle's `cordis.patch.yml` inserts it under the `image-annotate` id.
-- `client.js` is a Web client module that registers into `conversation.input.overlay` and captures clicks on draft thumbnails whose `src` matches a draft attachment's `previewUrl`.
-- Applying rebuilds the draft through `conversation.createDrafts`, `inputActions.addAttachments`, and `inputActions.removeAttachment`, releasing the replaced draft.
-- Strokes are stored in image pixels and re-rendered at the current zoom; exporting re-rasterises at up to 4096 px on the long edge before encoding.
+- 首次安装或更新后，如果页面上没有出现新界面，刷新一次页面（或重启 DSH）。
 
-## Compatibility
+## 常见问题
 
-- DSH `>=0.2.2-rc.5 <0.3.0`, Web GUI profile.
-- The Web client surfaces it relies on (composer draft thumbnails and the Conversation draft-attachment registry) are not a documented plugin API. A DSH release that changes them can make annotation inert; the plugin then fails closed and the normal image preview opens. Check the release notes before upgrading DSH across minor versions.
+### 点了缩略图，还是原来的普通预览？
 
-## Development
+- 确认「图片标注」在 **插件** 页面处于启用状态。
+- 刚安装或刚更新后，刷新一次页面；客户端模块需要随页面重新加载。
+- 只有**输入框草稿里的图片**会进入标注；已经发送到对话里的图片仍然打开普通预览。
+- 上传失败、显示重试标记的缩略图仍走原来的重试逻辑，不会进入标注。
+- 会话正忙、或部分子智能体会话不支持附件操作时，插件会保持静默，不影响正常预览。
 
-- Syntax check: `node --check client.js && node --check index.js`.
-- Install the checkout with `dsh plugin --profile web add /path/to/dsh-image-annotate` (or link it as a dependency and enable it in the profile).
-- The client module registers one overlay entry and reads the composer's draft-thumbnail markup; there is no build step and no third-party runtime dependency.
+### 为什么有的图片点不开标注？
 
-## 中文说明
+- 只支持草稿里的图片附件；普通文件、非图片附件不在范围内。
+- 草稿图片还没上传完成时，请等上传结束后再点缩略图。
 
-在 DSH Web 输入框里上传图片后，点击草稿缩略图即可进入标注预览（替代原图预览）；支持画笔、箭头、矩形、椭圆与撤销/重做/清除，双指捏合缩放（最高 8×）、双指平移，桌面端滚轮缩放、中键拖动平移；点「应用」把标注后的副本替换回草稿，关闭 / Esc / 点图片外空白则放弃标注。
+### 应用后文件名为什么多了 `-annotated`？原图丢了吗？
 
-安装：**插件 → 发现（Discover）** 搜索“图片标注”；或执行 `dsh plugin --profile web add github:adogecheems/dsh-image-annotate`。需要 DSH Web 版 `0.2.2-rc.5`（`>=0.2.2-rc.5 <0.3.0`）。
+- 应用会生成一个新附件，文件名是 `原文件名-annotated.png`（必要时为 `.webp` 或 `.jpg`），用它替换草稿里的那张图。
+- 原图不会被删除或修改；已经发送出去的图片也不受影响。想重来，删掉草稿里的标注图、重新上传原图即可。
 
-限制：仅当前会话草稿中的图片可标注；依赖 Web 客户端内部 DOM 与附件接口，DSH 大版本升级后可能失效；图片与普通文件混排时，替换后的图片会排在文件附件之后。
+### 图片变大了或变小了？
 
-## License
+- 标注图会按当前会话的附件限制编码：优先 PNG；超出大小限制时依次尝试 WebP、JPEG，并逐轮缩小分辨率（长边不超过 4096 px）。
+- 如果多张标注图合计超过单条消息上限，会提示「标注后的图片超出单条消息上限」；减少图片数量或分批标注即可。
+
+### 多张图片、还混着文件？
+
+- 只标注其中一张时，其余图片原样保留；为了保持图片顺序，必要时会按原顺序重新创建草稿。
+- 如果草稿里混有非图片文件，替换后的图片会排在文件附件之后（见[已知限制](#已知限制)）。
+
+### 手机上怎么用？会不会和页面手势冲突？
+
+- 单指在图上拖动 = 画；两指捏合 = 缩放；两指拖动 = 平移。
+- 手势在预览区域内的任意位置开始都可以；点图片外空白会关闭预览。
+- 预览打开时会阻止页面的缩放与滚动干扰，工具栏和缩略图栏仍可正常操作。
+
+### GIF / 动图会动吗？
+
+- 不会。标注会把动图压成第一帧静态图（见[已知限制](#已知限制)）。
+
+### 应用时提示失败 / 打开时提示无法读取图片？
+
+- 打开失败时预览中会显示「重试」按钮；格式不支持时会提示不支持该图片格式。
+- 应用失败会显示具体原因（会话繁忙、附件服务不可用、超出大小限制等），修正后重试即可。
+- 会话正忙（例如正在生成回复）时无法替换草稿，等空闲后再试。
+
+### DSH 升级后不能用了？
+
+- 插件的入口依赖 Web 客户端当前的草稿缩略图结构与会话附件接口，它们不是公开插件 API。DSH 大版本升级后如果接口变化，插件会静默退化为普通预览，不会报错或损坏草稿。
+- 请关注新版本文档或等待适配版本；欢迎到 [Issues](https://github.com/adogecheems/dsh-image-annotate/issues) 反馈。
+
+### 会读取或上传我的图片吗？
+
+- 标注完全在浏览器本地完成，不请求任何第三方服务。
+- 只有你点「应用」后生成的标注图，才会作为普通草稿附件上传到你自己的 DSH 会话（和直接上传图片一样）。
+
+## 已知限制
+
+- 仅支持**当前会话草稿里的图片**；已发送到对话中的图片、文件附件、非图片附件不参与标注。
+- 动图会压成第一帧。
+- 图片与普通文件混排时，替换后的图片排在文件附件之后；图片之间的相对顺序保持不变。
+- 手势仅用于缩放和平移，不提供旋转、裁剪或文字工具。
+- 绘制仅支持指针（鼠标 / 触屏 / 触控笔）；键盘可操作对话框按钮，但不能用键盘绘制。
+- 依赖 Web 客户端内部 DOM 与附件接口，DSH 大版本升级后可能需要适配。
+- 标注期间不支持添加新图片（请先在输入框上传好，再进入标注）。
+
+## 数据与隐私
+
+- 标注画布、撤销历史和缩放状态只存在于当前浏览器页面内存中；关闭预览或刷新页面即清空。
+- 原图只在浏览器本地解码；点「应用」时才会生成并上传标注副本。
+- 没有遥测、外部请求或云端处理。
+
+## 开发与贡献
+
+源码结构、内部依赖、本地调试与发布流程见 [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md)。
+
+```sh
+# 语法检查
+node --check client.js && node --check index.js
+```
+
+欢迎提 Issue 或 PR。如果 DSH 升级导致入口失效，附上 DSH 版本、浏览器和页面控制台信息会很有帮助。
+
+## 更新日志
+
+见 [CHANGELOG.md](CHANGELOG.md)。
+
+## 许可证
 
 [MIT](LICENSE)
